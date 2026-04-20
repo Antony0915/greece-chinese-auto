@@ -1,0 +1,25 @@
+name: 希腊华人每周内容推送
+
+on:
+  schedule:
+    # 北京时间周一、周三、周五 08:00 = UTC 00:00
+    - cron: '0 0 * * 1,3,5'
+  workflow_dispatch:
+
+jobs:
+  weekly-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: 生成并发送内容
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+        run: |
+          pip install requests --no-cache-dir
+          python scripts/send_weekly.py
